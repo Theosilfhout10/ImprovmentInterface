@@ -15,9 +15,9 @@ npm start
 
 Open daarna http://localhost:3000. Kies rechtsboven wie je bent:
 
-- **Medewerker** (bijv. Theo): voorstel indienen en eigen voorstellen volgen.
-- **Stuurgroep** (Olaf, Arjen): beoordelen, prioriteren, inplannen en status wijzigen.
-- **Management** (Haico): dashboard.
+- **Medewerker**: voorstel indienen en eigen voorstellen volgen.
+- **Stuurgroep**: beoordelen, prioriteren, inplannen en status wijzigen.
+- **Management**: dashboard.
 
 De data staat op de server in `data/vbr.json` (niet in GitHub), dus iedereen die de app opent ziet dezelfde voorstellen. Open je `public/index.html` los zonder server, dan draait de app als demo in je browser.
 
@@ -35,9 +35,9 @@ Eenmalig instellen in het Supabase-dashboard:
 
 1. **SQL Editor** → plak de inhoud van [`supabase/installatie.sql`](supabase/installatie.sql) → *Run*. Dit maakt de tabellen, de rechten per rol, de live updates en de demodata. Opnieuw uitvoeren mag (zet alles terug naar de demodata).
 2. **Authentication → Users → Add user → Create new user**, drie keer, met *Auto Confirm User* aan en een wachtwoord naar keuze:
-   - `medewerker@verbeterregistratie.test` (Theo Silfhout, medewerker)
-   - `stuurgroep@verbeterregistratie.test` (Olaf van Heeswijk, stuurgroep)
-   - `management@verbeterregistratie.test` (Haico de Boer, management)
+   - `medewerker@verbeterregistratie.test` (medewerker)
+   - `stuurgroep@verbeterregistratie.test` (stuurgroep)
+   - `management@verbeterregistratie.test` (management)
 
    Een account wordt via het e-mailadres automatisch aan de medewerker gekoppeld.
 3. **Authentication → Sign In / Providers**: zet *Allow new users to sign up* uit, zodat niemand zelf een account kan maken.
