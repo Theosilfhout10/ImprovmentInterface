@@ -1,7 +1,7 @@
 /*
  * Demodata voor de prototype-demo.
  * Datums worden berekend vanaf "vandaag", zodat het dashboard altijd actueel oogt.
- * Personen en rollen komen uit de stakeholderanalyse (v0.1, 08-10-2026).
+ * Rollen komen uit de stakeholderanalyse (v0.1, 08-10-2026); de namen zijn fictief.
  */
 (function (root) {
   'use strict';
@@ -17,12 +17,12 @@
     const data = {
       versie: 1,
       medewerkers: [
-        { id: 'm1', naam: 'Theo Silfhout', email: 'theo@egency.example', rol: 'medewerker' },
-        { id: 'm2', naam: 'Matthijs van Voorthuizen', email: 'matthijs@egency.example', rol: 'medewerker' },
-        { id: 'm3', naam: 'AnneMirthe Roelofsen', email: 'annemirthe@egency.example', rol: 'medewerker' },
-        { id: 'm4', naam: 'Olaf van Heeswijk', email: 'olaf@egency.example', rol: 'stuurgroep' },
-        { id: 'm5', naam: 'Arjen Fiechter', email: 'arjen@egency.example', rol: 'stuurgroep' },
-        { id: 'm6', naam: 'Haico de Boer', email: 'haico@egency.example', rol: 'management' },
+        { id: 'm1', naam: 'Sam de Vries', email: 'sam@egency.example', rol: 'medewerker' },
+        { id: 'm2', naam: 'Robin Jansen', email: 'robin@egency.example', rol: 'medewerker' },
+        { id: 'm3', naam: 'Kim Bakker', email: 'kim@egency.example', rol: 'medewerker' },
+        { id: 'm4', naam: 'Alex Visser', email: 'alex@egency.example', rol: 'stuurgroep' },
+        { id: 'm5', naam: 'Jesse Smit', email: 'jesse@egency.example', rol: 'stuurgroep' },
+        { id: 'm6', naam: 'Noor Mulder', email: 'noor@egency.example', rol: 'management' },
       ],
       categorieen: [
         { id: 'c1', naam: 'Klantomgeving', omschrijving: 'Technische verbetering of adviesmogelijkheid bij een klant' },
@@ -65,10 +65,10 @@
 
     // ---- Demoset (vernieuwd 26-11-2026) ----------------------------------------
     // Opbouw voor de demo: elke rol ziet direct iets zinnigs.
-    //  - Medewerker (m1, Theo): voorstel ingepland, voorstel in beoordeling met een lopend gesprek
+    //  - Medewerker (m1, Sam): voorstel ingepland, voorstel in beoordeling met een lopend gesprek
     //    (ongelezen vraag van de stuurgroep) en een vers ingediend voorstel.
-    //  - Stuurgroep (m4, Olaf): drie nieuwe voorstellen om te beoordelen, waarvan één al te lang wacht.
-    //  - Management (m6, Haico): alle statussen, categorieën en prioriteiten gevuld op het dashboard.
+    //  - Stuurgroep (m4, Alex): drie nieuwe voorstellen om te beoordelen, waarvan één al te lang wacht.
+    //  - Management (m6, Noor): alle statussen, categorieën en prioriteiten gevuld op het dashboard.
     // Klantnamen zijn bewust algemeen gehouden (geen echte klantgegevens).
     const weekVanaf = dagen => root.VBR.isoWeek(new Date(nu.getTime() + dagen * 86400000));
 
@@ -77,7 +77,7 @@
       'c3', 'Meerdere klanten', 'Kleiner risico op accountovername; adviestraject bij ongeveer 8 klanten.', 'm2', 35,
       [
         { naar: 'In beoordeling', door: 'm5', dagen: 33 },
-        { naar: 'Goedgekeurd', door: 'm4', dagen: 33, uur: 15, toelichting: 'Hoge impact op beveiliging. Arjen werkt het advies per klant uit.' },
+        { naar: 'Goedgekeurd', door: 'm4', dagen: 33, uur: 15, toelichting: 'Hoge impact op beveiliging. Jesse werkt het advies per klant uit.' },
         { naar: 'Ingepland', door: 'm4', dagen: 31 },
         { naar: 'Overgedragen aan Freshservice', door: 'm4', dagen: 24, toelichting: 'Change aangemaakt in Freshservice; uitvoering per klant.' },
       ],
@@ -168,7 +168,7 @@
     reactie('v5', 'm3', 15, 13, 'Het is een firewall uit de kleine zakelijke serie; de support loopt nog tot eind volgend jaar. De update kan dus via de normale weg.');
     reactie('v6', 'm4', 7, 11, 'Om hoeveel gedeelde accounts gaat het ongeveer, en wie gebruiken ze?');
     reactie('v6', 'm1', 6, 9, 'Het gaat om vier accounts die het hele servicedeskteam deelt. Een wachtwoordmanager gebruiken we daar nog niet.');
-    reactie('v6', 'm4', 1, 10, 'Helder, dank je. Arjen kijkt of de wachtwoordmanager uit het ISO-traject hiervoor gebruikt kan worden. We bespreken het in het volgende overleg.');
+    reactie('v6', 'm4', 1, 10, 'Helder, dank je. Jesse kijkt of de wachtwoordmanager uit het ISO-traject hiervoor gebruikt kan worden. We bespreken het in het volgende overleg.');
 
     return data;
   }

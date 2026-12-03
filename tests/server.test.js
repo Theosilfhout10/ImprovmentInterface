@@ -45,7 +45,7 @@ test('R1+R2 API: indienen slaat op in het bestand en stuurt een ontvangstmail', 
   const opgeslagen = JSON.parse(fs.readFileSync(s.bestand, 'utf8'));
   assert.ok(opgeslagen.voorstellen.some(v => v.id === r.json.voorstel.id));
   await s.wachtOpMail(1);
-  assert.equal(s.mailer.postvak()[0].aan, 'theo@egency.example');
+  assert.equal(s.mailer.postvak()[0].aan, 'sam@egency.example');
   assert.match(s.mailer.postvak()[0].onderwerp, /Ontvangen/);
   await s.stop();
 });
@@ -57,7 +57,7 @@ test('R2 API: statuswijziging door de stuurgroep mailt de indiener met de toelic
   assert.equal(r.status, 200);
   await s.wachtOpMail(2);
   const mail = s.mailer.postvak()[0];
-  assert.equal(mail.aan, 'matthijs@egency.example');
+  assert.equal(mail.aan, 'robin@egency.example');
   assert.match(mail.tekst, /Afgewezen/);
   assert.match(mail.tekst, /Loopt al via een ander project/);
   const n = (await s.api('GET', '/api/data')).json.data.notificaties.find(x => x.statuswijzigingId === r.json.statuswijziging.id);
@@ -90,12 +90,12 @@ test('Mail: MAIL_TEST_ONTVANGER stuurt alles naar het testadres', async () => {
   await s.api('POST', '/api/voorstellen', 'm3', geldig);
   await s.wachtOpMail(1);
   assert.equal(s.mailer.postvak()[0].aan, 'test@voorbeeld.nl');
-  assert.equal(s.mailer.postvak()[0].oorspronkelijkAan, 'annemirthe@egency.example');
+  assert.equal(s.mailer.postvak()[0].oorspronkelijkAan, 'kim@egency.example');
   await s.stop();
 });
 
 test('NF2 Mail: HTML in een titel wordt in de e-mail ge-escaped', () => {
-  const m = maakMail({ naam: 'Theo', voorstelTitel: '<script>x</script>', status: 'Goedgekeurd', toelichting: '', isNieuw: false, appUrl: 'http://localhost:3000' });
+  const m = maakMail({ naam: 'Sam', voorstelTitel: '<script>x</script>', status: 'Goedgekeurd', toelichting: '', isNieuw: false, appUrl: 'http://localhost:3000' });
   assert.ok(!m.html.includes('<script>'));
   assert.ok(m.html.includes('&lt;script&gt;'));
 });

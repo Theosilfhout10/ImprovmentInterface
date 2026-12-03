@@ -23,13 +23,13 @@ De training noemt Cursor, Replit, Bolt, v0 en Lovable en zegt "kies op basis van
 
 De training maakt onderscheid tussen **methodiek** (hoe organiseer je het werk) en **techniek** (hoe borg je de kwaliteit).
 
-- **Methodiek: Scrum.** Drie sprints van twee weken (projectplan), Product Owner Olaf, Sprint Review met de testers. Past omdat de eisen gaandeweg scherper worden en de stuurgroep snel feedback moet kunnen geven. Waterval past niet: de wensen van de stuurgroep zijn nog niet stabiel.
+- **Methodiek: Scrum.** Drie sprints van twee weken (projectplan), Product Owner (opdrachtgever), Sprint Review met de testers. Past omdat de eisen gaandeweg scherper worden en de stuurgroep snel feedback moet kunnen geven. Waterval past niet: de wensen van de stuurgroep zijn nog niet stabiel.
 - **Elementen van DSDM:** vaste tijd (3 sprints) en budget (€2.500), variabele scope via MoSCoW.
 - **Engineeringtechnieken:**
   - *Spec-driven development:* de AI bouwt tegen [spec.md](spec.md).
   - *ATDD/BDD:* acceptatiecriteria als Gegeven/Als/Dan vóór de bouw ([ontwerp.md](ontwerp.md) §6a), vertaald naar tests.
   - *Continuous Integration:* elke push en pull request draait de tests automatisch.
-  - *Code review:* wijzigingen vanaf iteratie 2 lopen via een pull request die Theo beoordeelt voordat ze in `main` komen.
+  - *Code review:* wijzigingen vanaf iteratie 2 lopen via een pull request die de student beoordeelt voordat ze in `main` komen.
 
 ## Van prototype naar productie
 
@@ -38,7 +38,7 @@ Volgens de training: Business fit → Requirements → Engineering → Verificat
 | Stap | Wat al staat | Wat nog moet |
 |---|---|---|
 | Business fit | Probleem en doel onderbouwd in projectplan en stakeholderanalyse | Validatie met de stuurgroep: lost dit het ondersneeuwen echt op? |
-| Requirements | R1–R6 en NF1–NF5 | Beslissen over beveiligingsvoorstellen (Arjen), meldingskanaal (e-mail of Teams) |
+| Requirements | R1–R6 en NF1–NF5 | Beslissen over beveiligingsvoorstellen (security-lid stuurgroep), meldingskanaal (e-mail of Teams) |
 | Engineering | Werkende app online (GitHub Pages + Supabase) met login, gedeelde database en live updates; Node-versie met e-mail; 27 tests | Login via Microsoft 365, e-mail ook vanuit de online versie, keuze definitieve hosting |
 | Verification | 18 geautomatiseerde tests, functionele tests | Acceptatietest key users, security-review |
 | Operations | – | Beheer (wie?), back-up, werkinstructie, communicatie en livegang (sprint 3) |

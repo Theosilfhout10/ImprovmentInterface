@@ -6,8 +6,8 @@
 |---|---|---|---|
 | Unittests (geautomatiseerd) | Bedrijfsregels in `js/logica.js`: prioriteit, validatie, statusovergangen, terugkoppeling, dashboardcijfers, consistentie datamodel | Ontwikkelaar, automatisch via GitHub Actions | Bij elke commit |
 | Functionele test (handmatig) | Testgevallen TC-01 t/m TC-09 hieronder, via de schermen | Ontwikkelaar | Einde van elke sprint |
-| Acceptatietest | Echte gebruikers voeren taken uit en geven feedback (NF1 bruikbaarheid) | Matthijs van Voorthuizen, AnneMirthe Roelofsen (key users) | Sprint Review sprint 3 |
-| Validatie | Klopt de oplossing met het probleem? Stuurgroep beoordeelt het dashboard en het proces | Olaf van Heeswijk (PO), Haico de Boer | Sprint Review |
+| Acceptatietest | Echte gebruikers voeren taken uit en geven feedback (NF1 bruikbaarheid) | Twee medewerkers (key users) | Sprint Review sprint 3 |
+| Validatie | Klopt de oplossing met het probleem? Stuurgroep beoordeelt het dashboard en het proces | Product Owner, management | Sprint Review |
 
 ## 2. Geautomatiseerde tests
 
@@ -55,18 +55,18 @@ Uitvoeren met `npm test`. Resultaat bij oplevering van iteratie 1 (25-11-2026): 
 
 | ID | Req. | Stappen | Verwacht resultaat | Resultaat 25-11-2026 |
 |---|---|---|---|---|
-| TC-01 | R1 | Als Theo: klik "Voorstel indienen" zonder iets in te vullen. | Foutmeldingen voor titel, omschrijving en categorie; niets opgeslagen. | Geslaagd |
+| TC-01 | R1 | Als medewerker: klik "Voorstel indienen" zonder iets in te vullen. | Foutmeldingen voor titel, omschrijving en categorie; niets opgeslagen. | Geslaagd |
 | TC-02 | R1 | Vul titel, omschrijving (≥ 20 tekens) en categorie in, dien in. | Melding "Bedankt", voorstel staat in "Mijn voorstellen" met status Ingediend; 1 nieuw bericht. | Geslaagd |
-| TC-03 | R3 | Als Olaf: open het nieuwe voorstel, kies impact hoog, urgentie hoog, inzet middel. | Berekende prioriteit Hoog (score 8) wordt direct getoond. | Geslaagd |
+| TC-03 | R3 | Als stuurgroep: open het nieuwe voorstel, kies impact hoog, urgentie hoog, inzet middel. | Berekende prioriteit Hoog (score 8) wordt direct getoond. | Geslaagd |
 | TC-04 | R2, R6 | Zet status naar In beoordeling, Goedgekeurd, Ingepland (met week), Overgedragen. | Alleen toegestane knoppen zichtbaar; inplannen zonder week geeft melding. | Geslaagd tot Goedgekeurd in de schermen; Ingepland/Overgedragen aangetoond met unittest |
 | TC-05 | R2, R5 | Probeer af te wijzen zonder toelichting; daarna mét. Wissel naar indiener. | Zonder toelichting geweigerd. Indiener ziet bericht met toelichting en historie. | Geslaagd |
-| TC-06 | R4 | Als Haico: open Dashboard. | Tegels en grafieken kloppen met de data; voorstel > 7 dagen zonder reactie wordt gesignaleerd. | Geslaagd |
+| TC-06 | R4 | Als management: open Dashboard. | Tegels en grafieken kloppen met de data; voorstel > 7 dagen zonder reactie wordt gesignaleerd. | Geslaagd |
 | TC-07 | NF1 | Laat een tester zonder uitleg een voorstel indienen; meet de tijd. | Binnen 5 minuten, zonder hulp. | *Nog uit te voeren met testers* |
-| TC-10 | R2 | Vul `.env` met Gmail en `MAIL_TEST_ONTVANGER`, zet een status om. | Testadres ontvangt binnen een minuut een nette e-mail met status en toelichting. | *Uit te voeren door Theo met eigen Gmail* |
+| TC-10 | R2 | Vul `.env` met Gmail en `MAIL_TEST_ONTVANGER`, zet een status om. | Testadres ontvangt binnen een minuut een nette e-mail met status en toelichting. | *Uit te voeren door de student met eigen Gmail* |
 | TC-11 | NF2 | Online: log in als medewerker en probeer via de browserconsole `wijzig_status` aan te roepen. | Database weigert: "Alleen de stuurgroep mag ...". | Geslaagd (databasetest `tests/supabase/test.sql`) |
-| TC-13 | R7 | Online op twee apparaten: stuurgroep stelt een vraag bij een voorstel van de medewerker; medewerker antwoordt en bewerkt het antwoord. Log daarna in als management en open hetzelfde voorstel. | Vraag en antwoord verschijnen live; de ontvanger ziet een rood bolletje in de lijst en een melding; "bewerkt" staat bij het bericht; management ziet geen gesprek. | *Uit te voeren door Theo na het draaien van het nieuwe SQL-script* |
-| TC-14 | R7 | Online op twee apparaten: stuurgroep start via Gesprekken → Nieuw gesprek een vraag bij een voorstel van de medewerker en wijzigt daarna de status. | Medewerker ziet binnen enkele seconden twee pop-ups (reactie en status) met Bekijken; de tab Gesprekken krijgt een rood tellertje; management ziet het gesprek niet in zijn tab. | *Uit te voeren door Theo* |
-| TC-12 | R2, R5 | Online op drie apparaten: medewerker dient in, stuurgroep beoordeelt en keurt goed, management kijkt mee. | Elk apparaat toont de wijziging binnen enkele seconden zonder verversen; indiener krijgt een melding. | Geslaagd (Theo, 25-11-2026): "ik zie direct alles verschijnen" |
+| TC-13 | R7 | Online op twee apparaten: stuurgroep stelt een vraag bij een voorstel van de medewerker; medewerker antwoordt en bewerkt het antwoord. Log daarna in als management en open hetzelfde voorstel. | Vraag en antwoord verschijnen live; de ontvanger ziet een rood bolletje in de lijst en een melding; "bewerkt" staat bij het bericht; management ziet geen gesprek. | *Uit te voeren door de student na het draaien van het nieuwe SQL-script* |
+| TC-14 | R7 | Online op twee apparaten: stuurgroep start via Gesprekken → Nieuw gesprek een vraag bij een voorstel van de medewerker en wijzigt daarna de status. | Medewerker ziet binnen enkele seconden twee pop-ups (reactie en status) met Bekijken; de tab Gesprekken krijgt een rood tellertje; management ziet het gesprek niet in zijn tab. | *Uit te voeren door de student* |
+| TC-12 | R2, R5 | Online op drie apparaten: medewerker dient in, stuurgroep beoordeelt en keurt goed, management kijkt mee. | Elk apparaat toont de wijziging binnen enkele seconden zonder verversen; indiener krijgt een melding. | Geslaagd (student, 25-11-2026): "ik zie direct alles verschijnen" |
 | TC-13 | NF2 | Online: open de app zonder in te loggen en vraag via de API de voorstellen op; log in met een fout wachtwoord. | API geeft "permission denied"; foutmelding verraadt niet of het e-mailadres bestaat; knop 3 s geblokkeerd. | Geslaagd (25-11-2026) |
 | TC-08 | NF2 | Dien een voorstel in met titel `<script>alert(1)</script>`. | Tekst wordt letterlijk getoond, er verschijnt geen pop-up. | Geslaagd |
 | TC-09 | NF3 | Open de app op een telefoon (390 px breed) en bedien het formulier met alleen het toetsenbord. | Geen horizontaal scrollen; alle velden bereikbaar met Tab. | Deels: 390 px zonder horizontaal scrollen; toetsenbordbediening nog handmatig controleren |

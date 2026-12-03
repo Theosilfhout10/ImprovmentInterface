@@ -4,9 +4,9 @@
 
 | Apparaat | Account | Rol |
 |---|---|---|
-| Telefoon | `medewerker@verbeterregistratie.test` | Medewerker (Theo) |
-| Laptop (beamer) | `stuurgroep@verbeterregistratie.test` | Stuurgroep (Olaf) |
-| Tablet of tweede laptop | `management@verbeterregistratie.test` | Management (Haico) |
+| Telefoon | `medewerker@verbeterregistratie.test` | Medewerker (Sam de Vries) |
+| Laptop (beamer) | `stuurgroep@verbeterregistratie.test` | Stuurgroep (Alex Visser) |
+| Tablet of tweede laptop | `management@verbeterregistratie.test` | Management (Noor Mulder) |
 
 Klik vlak voor de demo op één apparaat onderaan op **Demodata herstellen**. Controleer onderaan het groene bolletje "Live".
 
@@ -25,4 +25,4 @@ Klik vlak voor de demo op één apparaat onderaan op **Demodata herstellen**. Co
 2. **Live demo:** stappen 2 t/m 5 hierboven.
 3. **Wat werkte goed?** De AI een mini-specificatie geven ([spec.md](spec.md)), de bedrijfsregels los laten bouwen en testen, en kleine iteraties via pull requests.
 4. **Risico:** waar vertrouw ik het nog niet? Bruikbaarheid nog niet getoetst met echte gebruikers; demo-accounts met gedeeld wachtwoord; gratis hosting zonder afspraken over beschikbaarheid en back-up; online versie mailt niet.
-5. **Productiestap:** login via Microsoft 365, hosting en beheer binnen Egency (of Supabase met verwerkersovereenkomst), meldingen per e-mail/Teams, security-review door Arjen (zie [kwaliteit.md](kwaliteit.md)).
+5. **Productiestap:** login via Microsoft 365, hosting en beheer binnen Egency (of Supabase met verwerkersovereenkomst), meldingen per e-mail/Teams, security-review door het security-lid van de stuurgroep (zie [kwaliteit.md](kwaliteit.md)).

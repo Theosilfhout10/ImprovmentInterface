@@ -2,7 +2,7 @@
 
 Werkend prototype van een interne applicatie voor **Egency** waarin medewerkers verbetervoorstellen indienen, de stuurgroep ze wekelijks beoordeelt en management de voortgang volgt op een dashboard.
 
-Gemaakt voor de integrale opdracht **Digitale Oplossingen Ontwerpen en Realiseren** (Avans, leerjaar 2) door Theo Silfhout. Opdrachtgever/Product Owner: Olaf van Heeswijk.
+Gemaakt voor de integrale opdracht **Digitale Oplossingen Ontwerpen en Realiseren** (Avans, leerjaar 2) door Theo Silfhout. Opdrachtgever/Product Owner: Egency.
 
 ## Starten
 
