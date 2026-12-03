@@ -19,7 +19,7 @@ Medewerkers zien dagelijks verbeterkansen (klantomgevingen, interne processen, b
 | R4 | Management ziet op een **dashboard** het aantal voorstellen per status, categorie en prioriteit, de reactietijd en voorstellen die te lang wachten. | Must | Projectplan §4 | Test R4, TC-06 |
 | R5 | Een indiener ziet in "Mijn voorstellen" de status en volledige historie van zijn/haar voorstellen. | Should | Voorstel: "collega's moeten zien dat er iets gebeurt" | TC-05 |
 | R6 | Een goedgekeurd en ingepland voorstel kan worden gemarkeerd als "Overgedragen aan Freshservice". | Could | Afbakening: uitvoering via Freshservice | TC-04 |
-| R7 | Per voorstel is er een **gesprek** tussen de indiener en de stuurgroep, zodat de stuurgroep vragen kan stellen. Het gesprek is privé (management en andere medewerkers zien het niet), werkt live, geeft de andere partij een melding met een ongelezen-indicator in de lijsten, en een eigen bericht is tot **15 minuten** na verzenden te bewerken (niet te verwijderen). Een aparte tab **Gesprekken** toont al je gesprekken; bij een statuswijziging of nieuw bericht verschijnt een **pop-up** (iteratie 5b). | Should | Wens Theo/stuurgroep, iteratie 5a/5b (26-11-2026) | Tests R7, TC-13, TC-14 |
+| R7 | Per voorstel is er een **gesprek** tussen de indiener en de stuurgroep, zodat de stuurgroep vragen kan stellen. Het gesprek is privé (management en andere medewerkers zien het niet), werkt live, geeft de andere partij een melding met een ongelezen-indicator in de lijsten, en een eigen bericht is tot **15 minuten** na verzenden te bewerken (niet te verwijderen). Een aparte tab **Gesprekken** toont al je gesprekken; bij een statuswijziging of nieuw bericht verschijnt een **pop-up** (iteratie 5b). | Should | Wens student/stuurgroep, iteratie 5a/5b (26-11-2026) | Tests R7, TC-13, TC-14 |
 | – | Koppeling met Freshservice, voorstellen van externen, overzetten van oude ideeën | Won't (nu) | Projectplan §5 | – |
 
 ### Niet-functioneel
@@ -116,7 +116,7 @@ erDiagram
 
 > **Iteratie 4:** het datamodel blijft 6 entiteiten. Het inlogaccount (e-mail + wachtwoord) staat in de ingebouwde accounttabel van Supabase (`auth.users`); dat is infrastructuur, geen entiteit van het domein. `MEDEWERKER.authUserId` legt de koppeling, op basis van het e-mailadres. Zo bepaalt de database bij elke actie wie je bent en welke rol je hebt.
 
-> **Iteratie 5:** REACTIE is de 7e entiteit (akkoord van Theo als projectleider, 26-11-2026). Een aparte entiteit is zuiverder dan reacties opslaan als "statuswijziging zonder statuswissel": een reactie heeft een andere levensloop (bewerken binnen 15 minuten), andere leesrechten (privé tussen indiener en stuurgroep) en geen statusovergang. Een NOTIFICATIE heeft nu precies één aanleiding: een statuswijziging óf een reactie (afgedwongen met een `check` in de database). Schrijft de indiener, dan krijgen alle stuurgroepleden een melding; schrijft de stuurgroep, dan krijgt de indiener er een. Het aantal kernfunctionaliteiten blijft 3: het gesprek is een uitbreiding van kernfunctionaliteit 2 (beoordelen met terugkoppeling), die daarmee tweerichtingsverkeer wordt.
+> **Iteratie 5:** REACTIE is de 7e entiteit (akkoord van de student als projectleider, 26-11-2026). Een aparte entiteit is zuiverder dan reacties opslaan als "statuswijziging zonder statuswissel": een reactie heeft een andere levensloop (bewerken binnen 15 minuten), andere leesrechten (privé tussen indiener en stuurgroep) en geen statusovergang. Een NOTIFICATIE heeft nu precies één aanleiding: een statuswijziging óf een reactie (afgedwongen met een `check` in de database). Schrijft de indiener, dan krijgen alle stuurgroepleden een melding; schrijft de stuurgroep, dan krijgt de indiener er een. Het aantal kernfunctionaliteiten blijft 3: het gesprek is een uitbreiding van kernfunctionaliteit 2 (beoordelen met terugkoppeling), die daarmee tweerichtingsverkeer wordt.
 
 ### Toelichting op ontwerpkeuzes
 
@@ -213,7 +213,7 @@ Volgens ATDD/BDD uit de vibecoding-training: eerst gedrag vastleggen, dan bouwen
 **Kernfunctie 2: beoordelen en terugkoppelen**
 - *Gegeven* een voorstel in beoordeling, *als* de stuurgroep impact hoog, urgentie hoog en inzet middel kiest, *dan* toont de app prioriteit Hoog (score 8). (test R3, TC-03)
 - *Gegeven* een voorstel, *als* de stuurgroep afwijst zonder toelichting, *dan* wordt dat geweigerd met de melding dat de indiener moet weten waarom. (test R2, TC-05)
-- *Gegeven* een voorstel van Theo, *als* de stuurgroep de status wijzigt, *dan* krijgt Theo automatisch een bericht met de nieuwe status en de toelichting. (test R2)
+- *Gegeven* een voorstel van een medewerker, *als* de stuurgroep de status wijzigt, *dan* krijgt die medewerker automatisch een bericht met de nieuwe status en de toelichting. (test R2)
 - *Gegeven* een medewerker zonder stuurgroeprol, *als* die medewerker probeert te beoordelen of de status te wijzigen, *dan* wordt dat geweigerd. (test NF2)
 
 **Kernfunctie 3: dashboard**
@@ -227,11 +227,11 @@ Een user story is af als:
 2. De bijbehorende geautomatiseerde tests slagen (`npm test`) en de GitHub Actions-run groen is.
 3. De wijziging is gecommit in GitHub met een duidelijke beschrijving.
 4. Ingevoerde tekst wordt veilig getoond (geen XSS) en het scherm werkt op laptop en telefoon.
-5. Een tester (Matthijs of AnneMirthe) heeft de story in de Sprint Review gezien en goedgekeurd.
+5. Een tester (een van de key users) heeft de story in de Sprint Review gezien en goedgekeurd.
 6. De iteratielog is bijgewerkt (wat geleerd, wat aangepast).
 
 ## 8. Open punten voor de stuurgroep
 
-- **Beveiligingsvoorstellen:** krijgen die een eigen, hogere prioriteitsregel of een directe melding aan de security officer? (Stakeholderanalyse, Arjen Fiechter.) Nu niet gebouwd. Het dashboard toont wel het aantal per categorie.
+- **Beveiligingsvoorstellen:** krijgen die een eigen, hogere prioriteitsregel of een directe melding aan de security officer? (Stakeholderanalyse, security-lid van de stuurgroep.) Nu niet gebouwd. Het dashboard toont wel het aantal per categorie.
 - **Platform voor de MVP:** het projectplan noemt dit nog niet. Zie de roadmap in het Plan van Aanpak (bijv. Power Apps + SharePoint + Power Automate binnen Microsoft 365, of deze webapp met een gedeelde database).
-- **Vervanger voor de Product Owner** bij afwezigheid van Olaf (risico uit stakeholderanalyse).
+- **Vervanger voor de Product Owner** bij afwezigheid van de huidige Product Owner (risico uit stakeholderanalyse).

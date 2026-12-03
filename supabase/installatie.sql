@@ -317,12 +317,12 @@ language plpgsql security definer set search_path = public as $$
 begin
   delete from notificatie where true; delete from reactie where true; delete from statuswijziging where true; delete from beoordeling where true; delete from voorstel where true;
   insert into medewerker (id, naam, email, rol) values
-    ('m1', 'Theo Silfhout', 'medewerker@verbeterregistratie.test', 'medewerker'),
-    ('m2', 'Matthijs van Voorthuizen', 'matthijs@egency.example', 'medewerker'),
-    ('m3', 'AnneMirthe Roelofsen', 'annemirthe@egency.example', 'medewerker'),
-    ('m4', 'Olaf van Heeswijk', 'stuurgroep@verbeterregistratie.test', 'stuurgroep'),
-    ('m5', 'Arjen Fiechter', 'arjen@egency.example', 'stuurgroep'),
-    ('m6', 'Haico de Boer', 'management@verbeterregistratie.test', 'management')
+    ('m1', 'Sam de Vries', 'medewerker@verbeterregistratie.test', 'medewerker'),
+    ('m2', 'Robin Jansen', 'robin@egency.example', 'medewerker'),
+    ('m3', 'Kim Bakker', 'kim@egency.example', 'medewerker'),
+    ('m4', 'Alex Visser', 'stuurgroep@verbeterregistratie.test', 'stuurgroep'),
+    ('m5', 'Jesse Smit', 'jesse@egency.example', 'stuurgroep'),
+    ('m6', 'Noor Mulder', 'management@verbeterregistratie.test', 'management')
     on conflict (id) do update set naam = excluded.naam, email = excluded.email, rol = excluded.rol;
   insert into categorie (id, naam, omschrijving) values
     ('c1', 'Klantomgeving', 'Technische verbetering of adviesmogelijkheid bij een klant'),
@@ -350,7 +350,7 @@ begin
   insert into statuswijziging (id, voorstel_id, van_status, naar_status, door_id, toelichting, datum) values
     ('sw1', 'v1', null, 'Ingediend', 'm2', '', now() - interval '3046606 seconds'),
     ('sw2', 'v1', 'Ingediend', 'In beoordeling', 'm5', '', now() - interval '2855806 seconds'),
-    ('sw3', 'v1', 'In beoordeling', 'Goedgekeurd', 'm4', 'Hoge impact op beveiliging. Arjen werkt het advies per klant uit.', now() - interval '2852206 seconds'),
+    ('sw3', 'v1', 'In beoordeling', 'Goedgekeurd', 'm4', 'Hoge impact op beveiliging. Jesse werkt het advies per klant uit.', now() - interval '2852206 seconds'),
     ('sw4', 'v1', 'Goedgekeurd', 'Ingepland', 'm4', '', now() - interval '2683006 seconds'),
     ('sw5', 'v1', 'Ingepland', 'Overgedragen aan Freshservice', 'm4', 'Change aangemaakt in Freshservice; uitvoering per klant.', now() - interval '2078206 seconds'),
     ('sw6', 'v2', null, 'Ingediend', 'm3', '', now() - interval '2614606 seconds'),
@@ -383,11 +383,11 @@ begin
     ('r4', 'v5', 'm3', 'Het is een firewall uit de kleine zakelijke serie; de support loopt nog tot eind volgend jaar. De update kan dus via de normale weg.', now() - interval '1304206 seconds'),
     ('r5', 'v6', 'm4', 'Om hoeveel gedeelde accounts gaat het ongeveer, en wie gebruiken ze?', now() - interval '620206 seconds'),
     ('r6', 'v6', 'm1', 'Het gaat om vier accounts die het hele servicedeskteam deelt. Een wachtwoordmanager gebruiken we daar nog niet.', now() - interval '541006 seconds'),
-    ('r7', 'v6', 'm4', 'Helder, dank je. Arjen kijkt of de wachtwoordmanager uit het ISO-traject hiervoor gebruikt kan worden. We bespreken het in het volgende overleg.', now() - interval '105406 seconds');
+    ('r7', 'v6', 'm4', 'Helder, dank je. Jesse kijkt of de wachtwoordmanager uit het ISO-traject hiervoor gebruikt kan worden. We bespreken het in het volgende overleg.', now() - interval '105406 seconds');
   insert into notificatie (id, ontvanger_id, voorstel_id, statuswijziging_id, reactie_id, bericht, gelezen, datum) values
     ('n1', 'm2', 'v1', 'sw1', null, 'Bedankt! Je voorstel "MFA verplichten voor beheeraccounts bij klanten" is ontvangen. De stuurgroep beoordeelt het in het eerstvolgende wekelijkse overleg.', true, now() - interval '3046606 seconds'),
     ('n2', 'm2', 'v1', 'sw2', null, 'Je voorstel "MFA verplichten voor beheeraccounts bij klanten" heeft nu de status "In beoordeling".', true, now() - interval '2855806 seconds'),
-    ('n3', 'm2', 'v1', 'sw3', null, 'Je voorstel "MFA verplichten voor beheeraccounts bij klanten" heeft nu de status "Goedgekeurd". Toelichting: Hoge impact op beveiliging. Arjen werkt het advies per klant uit.', true, now() - interval '2852206 seconds'),
+    ('n3', 'm2', 'v1', 'sw3', null, 'Je voorstel "MFA verplichten voor beheeraccounts bij klanten" heeft nu de status "Goedgekeurd". Toelichting: Hoge impact op beveiliging. Jesse werkt het advies per klant uit.', true, now() - interval '2852206 seconds'),
     ('n4', 'm2', 'v1', 'sw4', null, 'Je voorstel "MFA verplichten voor beheeraccounts bij klanten" heeft nu de status "Ingepland".', true, now() - interval '2683006 seconds'),
     ('n5', 'm2', 'v1', 'sw5', null, 'Je voorstel "MFA verplichten voor beheeraccounts bij klanten" heeft nu de status "Overgedragen aan Freshservice". Toelichting: Change aangemaakt in Freshservice; uitvoering per klant.', true, now() - interval '2078206 seconds'),
     ('n6', 'm3', 'v2', 'sw6', null, 'Bedankt! Je voorstel "Back-upmeldingen bundelen in één dagrapport" is ontvangen. De stuurgroep beoordeelt het in het eerstvolgende wekelijkse overleg.', true, now() - interval '2614606 seconds'),
@@ -413,16 +413,16 @@ begin
     ('n26', 'm3', 'v8', 'sw26', null, 'Bedankt! Je voorstel "Kennisbankartikel voor terugkerende printerstoring" is ontvangen. De stuurgroep beoordeelt het in het eerstvolgende wekelijkse overleg.', true, now() - interval '886606 seconds'),
     ('n27', 'm2', 'v9', 'sw27', null, 'Bedankt! Je voorstel "Verlopen SSL-certificaten bij klanten automatisch signaleren" is ontvangen. De stuurgroep beoordeelt het in het eerstvolgende wekelijkse overleg.', true, now() - interval '368206 seconds'),
     ('n28', 'm1', 'v10', 'sw28', null, 'Bedankt! Je voorstel "Wekelijkse controle op mislukte Windows-updates" is ontvangen. De stuurgroep beoordeelt het in het eerstvolgende wekelijkse overleg.', false, now() - interval '109006 seconds'),
-    ('n29', 'm4', 'v4', null, 'r1', 'Matthijs van Voorthuizen reageerde bij "Maandrapport licentiegebruik Microsoft 365".', true, now() - interval '1142206 seconds'),
-    ('n30', 'm5', 'v4', null, 'r1', 'Matthijs van Voorthuizen reageerde bij "Maandrapport licentiegebruik Microsoft 365".', true, now() - interval '1142206 seconds'),
-    ('n31', 'm2', 'v4', null, 'r2', 'Olaf van Heeswijk reageerde bij "Maandrapport licentiegebruik Microsoft 365".', true, now() - interval '1127806 seconds'),
-    ('n32', 'm3', 'v5', null, 'r3', 'Arjen Fiechter reageerde bij "Firmware van firewall bijwerken bij klant".', true, now() - interval '1311406 seconds'),
-    ('n33', 'm4', 'v5', null, 'r4', 'AnneMirthe Roelofsen reageerde bij "Firmware van firewall bijwerken bij klant".', true, now() - interval '1304206 seconds'),
-    ('n34', 'm5', 'v5', null, 'r4', 'AnneMirthe Roelofsen reageerde bij "Firmware van firewall bijwerken bij klant".', true, now() - interval '1304206 seconds'),
-    ('n35', 'm1', 'v6', null, 'r5', 'Olaf van Heeswijk reageerde bij "Persoonlijke accounts in plaats van gedeelde servicedesk-accounts".', true, now() - interval '620206 seconds'),
-    ('n36', 'm4', 'v6', null, 'r6', 'Theo Silfhout reageerde bij "Persoonlijke accounts in plaats van gedeelde servicedesk-accounts".', true, now() - interval '541006 seconds'),
-    ('n37', 'm5', 'v6', null, 'r6', 'Theo Silfhout reageerde bij "Persoonlijke accounts in plaats van gedeelde servicedesk-accounts".', true, now() - interval '541006 seconds'),
-    ('n38', 'm1', 'v6', null, 'r7', 'Olaf van Heeswijk reageerde bij "Persoonlijke accounts in plaats van gedeelde servicedesk-accounts".', false, now() - interval '105406 seconds');
+    ('n29', 'm4', 'v4', null, 'r1', 'Robin Jansen reageerde bij "Maandrapport licentiegebruik Microsoft 365".', true, now() - interval '1142206 seconds'),
+    ('n30', 'm5', 'v4', null, 'r1', 'Robin Jansen reageerde bij "Maandrapport licentiegebruik Microsoft 365".', true, now() - interval '1142206 seconds'),
+    ('n31', 'm2', 'v4', null, 'r2', 'Alex Visser reageerde bij "Maandrapport licentiegebruik Microsoft 365".', true, now() - interval '1127806 seconds'),
+    ('n32', 'm3', 'v5', null, 'r3', 'Jesse Smit reageerde bij "Firmware van firewall bijwerken bij klant".', true, now() - interval '1311406 seconds'),
+    ('n33', 'm4', 'v5', null, 'r4', 'Kim Bakker reageerde bij "Firmware van firewall bijwerken bij klant".', true, now() - interval '1304206 seconds'),
+    ('n34', 'm5', 'v5', null, 'r4', 'Kim Bakker reageerde bij "Firmware van firewall bijwerken bij klant".', true, now() - interval '1304206 seconds'),
+    ('n35', 'm1', 'v6', null, 'r5', 'Alex Visser reageerde bij "Persoonlijke accounts in plaats van gedeelde servicedesk-accounts".', true, now() - interval '620206 seconds'),
+    ('n36', 'm4', 'v6', null, 'r6', 'Sam de Vries reageerde bij "Persoonlijke accounts in plaats van gedeelde servicedesk-accounts".', true, now() - interval '541006 seconds'),
+    ('n37', 'm5', 'v6', null, 'r6', 'Sam de Vries reageerde bij "Persoonlijke accounts in plaats van gedeelde servicedesk-accounts".', true, now() - interval '541006 seconds'),
+    ('n38', 'm1', 'v6', null, 'r7', 'Alex Visser reageerde bij "Persoonlijke accounts in plaats van gedeelde servicedesk-accounts".', false, now() - interval '105406 seconds');
   perform setval('voorstel_nr', 10);
   perform setval('beoordeling_nr', 6);
   perform setval('statuswijziging_nr', 28);

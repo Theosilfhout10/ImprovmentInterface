@@ -1,4 +1,4 @@
-# AI-verantwoording (concept, door Theo aan te vullen)
+# AI-verantwoording (concept, door de student aan te vullen)
 
 > Rubric go/no-go 2: *1–2 A4 met 1. jouw methodische prompt, 2. criteria wanneer je akkoord bent, 3. transparantie over waarvoor AI is ingezet, 4. verantwoording conform APA.* Dit is een opzet op basis van wat er in dit project is gebeurd. Herschrijf het in je eigen woorden: in het CGI moet je elke zin kunnen toelichten.
 
@@ -25,7 +25,7 @@ Ik werk met een vaste opbouw (spec-driven, uit de vibecoding-training), zie [spe
 | Onderdeel | Inzet van AI | Mijn rol |
 |---|---|---|
 | Analyse en plan | Samenvatten van opdracht, projectplan en stakeholderanalyse; voorstel voor aanpak | Keuze voor echte code en voor de scope |
-| Requirements en ERD | Formuleren van R1–R6, NF1–NF5, Gegeven/Als/Dan, ERD | Gecontroleerd tegen projectplan; te valideren met Olaf |
+| Requirements en ERD | Formuleren van R1–R6, NF1–NF5, Gegeven/Als/Dan, ERD | Gecontroleerd tegen projectplan; te valideren met de Product Owner |
 | Code (vibecoding) | Schermen, logica, server, database, tests, CI | Richting, stijlkeuzes, testen, akkoord per pull request |
 | Documentatie | Iteratielog, testplan, kwaliteitsanalyse, demoscript | Aanvullen met eigen feedback en reflectie |
 

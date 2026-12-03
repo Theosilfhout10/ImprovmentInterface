@@ -51,7 +51,7 @@ Platformkeuze voor gedeelde opslag, login via Microsoft 365 en echte meldingen (
 
 ## Iteratie 3 – van demo naar bruikbaar (25-11-2026)
 
-**Feedback (Theo, als product owner-vertegenwoordiger):** "Preview ziet er goed uit, maar is te AI-gebouwd qua stijl. Moet makkelijker te gebruiken zijn zonder afleiding. Egency-huisstijl, clean, Apple-stijl. Het is een prototype dat wel moet werken en dat we misschien gaan gebruiken. Mailen als dat kan."
+**Feedback (student, als product owner-vertegenwoordiger):** "Preview ziet er goed uit, maar is te AI-gebouwd qua stijl. Moet makkelijker te gebruiken zijn zonder afleiding. Egency-huisstijl, clean, Apple-stijl. Het is een prototype dat wel moet werken en dat we misschien gaan gebruiken. Mailen als dat kan."
 
 **Afwegingen**
 - *Mail vanuit de browser (bijv. EmailJS) of een eigen server?* Gekozen voor een kleine Node.js-server: de sleutels blijven geheim (in de browser zijn ze voor iedereen leesbaar) en hij lost meteen het tweede probleem op, namelijk dat data per browser stond en collega's elkaars voorstellen niet zagen.
@@ -71,7 +71,7 @@ Platformkeuze voor gedeelde opslag, login via Microsoft 365 en echte meldingen (
 
 ## Iteratie 4 – online demo met drie accounts en live updates (25-11-2026)
 
-**Aanleiding (Theo):** "Ik wil 3 accounts hebben waarmee ik kan inloggen op de GitHub-link en een kleine demo geven waar ze echt data zien en elke rol duidelijk is. Ik wil met data op 3 verschillende apparaten live de veranderingen zien."
+**Aanleiding (student):** "Ik wil 3 accounts hebben waarmee ik kan inloggen op de GitHub-link en een kleine demo geven waar ze echt data zien en elke rol duidelijk is. Ik wil met data op 3 verschillende apparaten live de veranderingen zien."
 
 **Afwegingen**
 - *Eigen server hosten of een dienst?* GitHub Pages kan alleen statische bestanden; de Node-server draait daar niet. Gratis Node-hosting (bijv. Render) slaapt en verliest het JSON-bestand bij een herstart. Gekozen voor Supabase (gratis): login, Postgres-database en live updates in één.
@@ -86,8 +86,8 @@ Platformkeuze voor gedeelde opslag, login via Microsoft 365 en echte meldingen (
 - Databasetest (`tests/supabase.test.js`, rechten en bedrijfsregels) draait in GitHub Actions op een echte PostgreSQL.
 
 **Feedback en resultaat**
-- Theo heeft de live demo getest (25-11-2026): alles werkt zoals bedoeld en wijzigingen verschijnen direct op de andere apparaten (TC-12).
-- Feedback van stakeholders (Olaf, testers) volgt in iteratie 5.
+- De student heeft de live demo getest (25-11-2026): alles werkt zoals bedoeld en wijzigingen verschijnen direct op de andere apparaten (TC-12).
+- Feedback van stakeholders (Product Owner, testers) volgt in iteratie 5.
 
 **Nieuwe risico's**
 - Gratis Supabase pauzeert na 7 dagen stilte. Vóór de demo controleren.
@@ -99,9 +99,9 @@ Platformkeuze voor gedeelde opslag, login via Microsoft 365 en echte meldingen (
 
 ## Iteratie 5a – gesprek per voorstel (26-11-2026)
 
-**Aanleiding (Theo):** "Kan je toevoegen dat gebruikers kunnen chatten in een verbetervoorstel zodat de stuurgroep vragen kan stellen per verbetervoorstel?"
+**Aanleiding (student):** "Kan je toevoegen dat gebruikers kunnen chatten in een verbetervoorstel zodat de stuurgroep vragen kan stellen per verbetervoorstel?"
 
-**Afspraken vooraf (vragen gesteld en beantwoord door Theo, 26-11-2026)**
+**Afspraken vooraf (vragen gesteld en beantwoord door de student, 26-11-2026)**
 - Een 7e entiteit mag ("wordt niet moeilijk over gedaan").
 - Het gesprek is privé tussen de indiener en de behandelaar (stuurgroep). Management en andere medewerkers zien het niet.
 - Live, zonder verversen.
@@ -110,7 +110,7 @@ Platformkeuze voor gedeelde opslag, login via Microsoft 365 en echte meldingen (
 - Ongelezen-indicator bij het voorstel in de lijsten.
 
 **Afwegingen**
-- *Eigen entiteit of reacties opslaan in STATUSWIJZIGING?* Eigen entiteit REACTIE: andere rechten en levensloop dan een statuswijziging. Kost de 6-entiteitengrens; met Theo afgestemd.
+- *Eigen entiteit of reacties opslaan in STATUSWIJZIGING?* Eigen entiteit REACTIE: andere rechten en levensloop dan een statuswijziging. Kost de 6-entiteitengrens; met de student afgestemd.
 - *Melding: nieuwe tabel of NOTIFICATIE hergebruiken?* NOTIFICATIE hergebruikt, met een verwijzing naar óf een statuswijziging óf een reactie. Zo werken de bel, "Alles gelezen" en de live melding zonder extra code, en blijft het datamodel op 7.
 - *Wie krijgt een melding?* Schrijft de indiener, dan de hele stuurgroep (je weet niet wie het oppakt); schrijft een stuurgroeplid, dan alleen de indiener. Collega-stuurgroepleden zien het gesprek wel, maar krijgen geen melding van elkaar (minder ruis).
 - *Beveiliging:* lezen via Row Level Security (`mag_gesprek_zien`), schrijven en bewerken alleen via de functies `plaats_reactie` en `bewerk_reactie`, die dezelfde regels afdwingen als `logica.js`. Ook via de API kan een collega dus niet meelezen of andermans bericht aanpassen.
@@ -132,9 +132,9 @@ Platformkeuze voor gedeelde opslag, login via Microsoft 365 en echte meldingen (
 
 ## Iteratie 5b – tab Gesprekken en pop-ups bij updates (26-11-2026)
 
-**Aanleiding (Theo):** "Is het een optie om een chat tab toe te voegen zodat je makkelijk vragen kan stellen en een soort popup maken als er bij een voorstel een update is?"
+**Aanleiding (student):** "Is het een optie om een chat tab toe te voegen zodat je makkelijk vragen kan stellen en een soort popup maken als er bij een voorstel een update is?"
 
-**Afspraken vooraf (vragen gesteld, Theo akkoord met alle voorkeuren, 26-11-2026)**
+**Afspraken vooraf (vragen gesteld, student akkoord met alle voorkeuren, 26-11-2026)**
 - Tab **Gesprekken** voor alle rollen: links de lijst met je gesprekken (nieuwste boven, rood bolletje bij ongelezen), rechts het open gesprek. Op een telefoon eerst de lijst, dan het gesprek.
 - Iedereen ziet alleen gesprekken waar hij deelnemer van is: de indiener bij eigen voorstellen, de stuurgroep bij alle voorstellen (de privacyregel van 5a blijft gelijk).
 - **Nieuw gesprek** starten vanuit de tab: de stuurgroep bij elk voorstel, een medewerker bij eigen voorstellen.
@@ -156,7 +156,7 @@ Platformkeuze voor gedeelde opslag, login via Microsoft 365 en echte meldingen (
 
 ## Iteratie 5b+ – schermvullende layout (26-11)
 
-**Aanleiding:** Theo zag dat de app op een breed scherm maar ongeveer 70% van de breedte gebruikte (vaste maximale breedte van 880px).
+**Aanleiding:** De student zag dat de app op een breed scherm maar ongeveer 70% van de breedte gebruikte (vaste maximale breedte van 880px).
 **Aangepast:** de pagina groeit mee tot 1680px met een vloeiende rand (16 tot 48px). Op brede schermen staan bij "Nieuw voorstel" de optionele velden naast de verplichte velden, en op het dashboard staat "Aandacht nodig" naast de grafieken (vanaf 1500px drie kolommen). De gesprekkenlijst wordt breder mee en het gesprek gebruikt de schermhoogte. Tekstregels blijven leesbaar door begrenzingen op introtekst en chatballonnen. Telefoon en tablet ongewijzigd. Geen databasewijziging.
 
 ## Iteratie 5c – na feedback stuurgroep en testers (in te vullen)

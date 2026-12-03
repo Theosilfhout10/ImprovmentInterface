@@ -3,7 +3,7 @@
 Dit is de mini-specificatie waarmee het prototype is gegenereerd en waartegen elke iteratie wordt gecontroleerd. De opbouw volgt de "sterke startprompt" uit de training *Softwareontwikkeling & Vibecoding* (Context, Probleem, Kernflow, Data, Randvoorwaarden, Acceptatie). Les uit de training: prompt niet alleen "maak een app", maar geef de AI een mini-specificatie.
 
 ## Context
-Egency is een IT-dienstverlener met ongeveer 20 medewerkers (engineers, servicedesk, consultants). Gebruikers: medewerkers (indienen), stuurgroep (Olaf van Heeswijk, Arjen Fiechter: beoordelen) en management (Haico de Boer: overzicht).
+Egency is een IT-dienstverlener met ongeveer 20 medewerkers (engineers, servicedesk, consultants). Gebruikers: medewerkers (indienen), stuurgroep (twee leden: beoordelen) en management (overzicht).
 
 ## Probleem
 Verbeterideeën over klantomgevingen, interne processen en beveiliging worden alleen mondeling gedeeld en raken door werkdruk ondergesneeuwd. Er is geen overzicht, geen onderbouwing om te prioriteren en indieners horen niets terug.
@@ -15,7 +15,7 @@ Verbeterideeën over klantomgevingen, interne processen en beveiliging worden al
 4. Management bekijkt het dashboard: aantallen per status, categorie en prioriteit, reactietijd en wat te lang blijft liggen.
 
 ## Data
-Max. 6 entiteiten: Medewerker, Categorie, Voorstel, Beoordeling, Statuswijziging, Notificatie (zie [ontwerp.md](ontwerp.md)). Iteratie 5: bewust een 7e entiteit Reactie voor het gesprek per voorstel, afgestemd met Theo (zie [iteratielog](iteratielog.md)). Alleen fictieve demodata, geen productie- of klantgegevens.
+Max. 6 entiteiten: Medewerker, Categorie, Voorstel, Beoordeling, Statuswijziging, Notificatie (zie [ontwerp.md](ontwerp.md)). Iteratie 5: bewust een 7e entiteit Reactie voor het gesprek per voorstel, afgestemd met de student (zie [iteratielog](iteratielog.md)). Alleen fictieve demodata, geen productie- of klantgegevens.
 
 ## Randvoorwaarden
 - Nederlandstalig, eenvoudige navigatie, werkt op laptop en telefoon, donkere modus.
